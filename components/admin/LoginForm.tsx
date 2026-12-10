@@ -25,7 +25,7 @@ export function LoginForm() {
         setError(result.error ?? "Nie udało się zalogować. Sprawdź dane i spróbuj ponownie.");
         return;
       }
-      window.location.href = "/admin";
+      window.location.replace("/admin");
     } catch {
       setError("Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie.");
     } finally {

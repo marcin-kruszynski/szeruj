@@ -69,7 +69,7 @@ function formatFileCount(count: number) {
 async function jsonResult<T>(response: Response): Promise<T> {
   const body = (await response.json().catch(() => ({}))) as T & { error?: string };
   if (response.status === 401) {
-    window.location.href = "/admin/login";
+    window.location.replace("/admin/login");
     throw new Error("Sesja wygasła. Zaloguj się ponownie.");
   }
   if (!response.ok) throw new Error(body.error ?? "Operacja nie powiodła się.");
@@ -217,8 +217,9 @@ export function AdminApp({
 
   async function logout() {
     try {
-      await fetch("/api/admin/logout", { method: "POST" });
-      window.location.href = "/admin/login";
+      const response = await fetch("/api/admin/logout", { method: "POST" });
+      if (!response.ok && response.status !== 401) throw new Error("logout failed");
+      window.location.replace("/admin/login");
     } catch {
       notify("Nie udało się wylogować. Odśwież stronę i spróbuj ponownie.", "error");
     }
@@ -229,7 +230,10 @@ export function AdminApp({
     setRemoving(true);
     try {
       const response = await fetch(`/api/admin/documents/${deleting.id}`, { method: "DELETE" });
-      if (response.status === 401) { window.location.href = "/admin/login"; return; }
+      if (response.status === 401) {
+        window.location.replace("/admin/login");
+        return;
+      }
       if (!response.ok) throw new Error("Nie udało się usunąć dokumentu.");
       setDocuments((current) => current.filter((item) => item.id !== deleting.id));
       setDeleting(null);

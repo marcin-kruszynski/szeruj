@@ -333,11 +333,17 @@ npm run dev
 Serwer deweloperski nasłuchuje na `0.0.0.0`; domyślnie otworzysz go pod
 `http://localhost:3000`. Dane trafiają do `.szeruj-data/`.
 
-Przed zmianą odpal pełny zestaw kontroli:
+Projekt sprawdza typy kompilatorem TypeScript 7. ESLint korzysta z biblioteki
+TypeScript 6, która udostępnia wymagane przez jego parser API JavaScript.
+`npm ci` instaluje oba narzędzia. CI sprawdza aplikację na Node 22 i 26.
+
+Przed oddaniem zmian uruchom pełny zestaw kontroli.
 
 ```bash
 npm run lint
+npm run typecheck
 npm test
+npm audit
 ```
 
 ## Licencja
