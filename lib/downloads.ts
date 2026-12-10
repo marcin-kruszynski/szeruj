@@ -13,7 +13,7 @@ type DownloadFile = {
 };
 
 export type DocumentDownload = {
-  bytes: Uint8Array;
+  bytes: Uint8Array<ArrayBuffer>;
   contentType: string;
   filename: string;
 };
@@ -103,7 +103,7 @@ export async function getDocumentDownload(
   document: DownloadableDocument
 ): Promise<DocumentDownload | null> {
   const format = DOWNLOAD_FORMAT[document.kind];
-  let bytes: Uint8Array | null = null;
+  let bytes: DocumentDownload["bytes"] | null = null;
 
   if (document.kind === "bundle") {
     const originalArchive = await getStoredFile(`archives/${document.id}.zip`);
