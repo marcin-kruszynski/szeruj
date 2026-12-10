@@ -18,7 +18,7 @@ type DocumentRow = {
 
 export type StoredFile = {
   body: BodyInit;
-  bytes: Uint8Array;
+  bytes: Uint8Array<ArrayBuffer>;
   text(): Promise<string>;
 };
 
