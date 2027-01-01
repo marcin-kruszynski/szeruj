@@ -41,7 +41,7 @@
     "tailwindcss": "4.3.5",
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "vite": "8.4.2"
+    "vite": "8.4.6"
   },
   "overrides": {
     "eslint-config-next@16.5.1": {
